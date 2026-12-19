@@ -30,6 +30,11 @@ def validate(text: str, where: str) -> None:
         raise SystemExit(f"gate violation ({where}): entry is only white space")
     if "\n" in text or "\r" in text:
         raise SystemExit(f"gate violation ({where}): entry must be one line")
+    if not text.startswith("BUG: "):
+        raise SystemExit(
+            f"gate violation ({where}): entry must read as a bug-report "
+            "subject line starting with 'BUG: '"
+        )
     count = len(text)
     if not MIN_CHARS <= count <= MAX_CHARS:
         raise SystemExit(
